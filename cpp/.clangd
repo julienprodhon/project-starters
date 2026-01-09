@@ -1,0 +1,9 @@
+CompileFlags:
+  Add: [-std=c++17, -Wall, -Wextra]
+  CompilationDatabase: build/
+
+Diagnostics:
+  UnusedIncludes: Strict
+  ClangTidy:
+    Add: [performance*, modernize*, readability*]
+    Remove: [modernize-use-trailing-return-type]

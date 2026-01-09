@@ -1,0 +1,29 @@
+# Julia
+*.ji
+*.jl.cov
+*.jl.*.cov
+*.jl.mem
+Manifest.toml
+
+# Build artifacts
+deps/deps.jl
+deps/build.log
+deps/downloads/
+deps/usr/
+
+# Documentation
+docs/build/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.swp
+*~
+scratch/
+tmp/
