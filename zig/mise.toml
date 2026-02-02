@@ -1,0 +1,23 @@
+[tasks.build]
+description = "Build the project"
+run = "zig build"
+
+[tasks.run]
+description = "Build and run"
+run = "zig build run"
+
+[tasks.test]
+description = "Run tests"
+run = "zig build test"
+
+[tasks.fmt]
+description = "Format code"
+run = "zig fmt ."
+
+[tasks.clean]
+description = "Clean build artifacts"
+run = "rm -rf zig-out .zig-cache"
+
+[tasks.check]
+description = "Run all checks"
+depends = ["fmt", "test"]

@@ -1,6 +1,6 @@
 # Python Project Template
 
-Python project with modern development tools using uv.
+Python project with modern development tools using uv and mise.
 
 ## What's Included
 
@@ -8,26 +8,27 @@ Python project with modern development tools using uv.
 - **ruff** - Formatting and linting
 - **ty** - Type checking
 - **pytest** - Testing
-- **poethepoet** - Task runner
-- **pre-commit** - Git hooks
+- **mise** - Task runner
+- **prek** - Git hooks
 
 ## Prerequisites
 
 - [uv](https://github.com/astral-sh/uv)
-- Python (for pre-commit)
+- [mise](https://mise.jdx.dev/)
+- [prek](https://github.com/j178/prek)
 
 ## Key Commands
 
 ```bash
 # Setup (after project creation)
-git init && pre-commit install  # Set up git and hooks
+git init && prek install
 
 # Development
-uv run main.py        # Run application
-uv run poe format     # Format code
-uv run poe lint       # Lint code
-uv run poe type-check # Type check
-uv run poe test       # Run tests
-uv run poe check      # Run all checks
-uv run poe            # Show all tasks
+uv run main.py       # Run application
+mise run format      # Format code
+mise run lint        # Lint code
+mise run type-check  # Type check
+mise run test        # Run tests
+mise run check       # Run all checks
+mise tasks           # Show all tasks
 ```

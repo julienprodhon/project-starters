@@ -1,0 +1,73 @@
+[tasks._setup-common]
+description = "Copy common configuration files"
+run = """
+PROJECT='{{arg(name='project')}}'
+LANG='{{arg(name='lang')}}'
+cp "$LANG"/.gitignore "$LANG"/.pre-commit-config.yaml "$LANG"/mise.toml "$PROJECT"/
+"""
+
+[tasks.new-python]
+description = "Create a new Python project"
+run = """
+PROJECT='{{arg(name='project')}}'
+NAME=$(basename "$PROJECT")
+
+mkdir -p "$PROJECT"/tests
+cd "$PROJECT" && uv init --name "$NAME"
+cd "$PROJECT" && uv add --dev ruff ty pytest
+cat python/ruff.toml python/ty.toml python/pytest.toml >> "$PROJECT"/pyproject.toml
+touch "$PROJECT"/tests/__init__.py
+echo 'def test_true():\n    assert True' > "$PROJECT"/tests/test_true.py
+mise run _setup-common project="$PROJECT" lang=python
+cd "$PROJECT" && prek install
+"""
+
+[tasks.new-cpp]
+description = "Create a new C++ project"
+run = """
+PROJECT='{{arg(name='project')}}'
+NAME=$(basename "$PROJECT")
+
+mkdir -p "$PROJECT"/src "$PROJECT"/include "$PROJECT"/tests
+cp cpp/.clang-format cpp/.clang-tidy cpp/.clangd "$PROJECT"/
+cp cpp/src/main.cpp "$PROJECT"/src/
+cp cpp/include/example.h "$PROJECT"/include/
+cp cpp/tests/test_hello.cpp cpp/tests/CMakeLists.txt "$PROJECT"/tests/
+sed 's/MyProject/'"$NAME"'/' cpp/CMakeLists.txt > "$PROJECT"/CMakeLists.txt
+mise run _setup-common project="$PROJECT" lang=cpp
+cd "$PROJECT" && cmake -B build -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+"""
+
+[tasks.new-julia]
+description = "Create a new Julia project"
+run = """
+PROJECT='{{arg(name='project')}}'
+NAME=$(basename "$PROJECT")
+PARENT=$(dirname "$PROJECT")
+
+julia -e "
+using Pkg; Pkg.add(\"PkgTemplates\")
+using PkgTemplates
+template = Template(;
+    dir=\"$PARENT\",
+    plugins=[
+        !Git, !GitHubActions, !CompatHelper, !TagBot, !Dependabot,
+        License(; name=\"MIT\"),
+        Tests(; project=true, aqua=true, jet=true),
+        Formatter(; style=\"blue\"),
+    ],
+)
+template(\"$NAME\")"
+mise run _setup-common project="$PROJECT" lang=julia
+"""
+
+[tasks.new-zig]
+description = "Create a new Zig project"
+run = """
+PROJECT='{{arg(name='project')}}'
+
+mkdir -p "$PROJECT"
+cd "$PROJECT" && zig init
+mise run _setup-common project="$PROJECT" lang=zig
+cd "$PROJECT" && zig fmt .
+"""

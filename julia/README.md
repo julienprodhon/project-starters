@@ -1,28 +1,31 @@
 # Julia Project Template
 
-Minimal Julia project with modern development tools.
+Julia project with modern development tools.
 
 ## What's Included
 
 - **JuliaFormatter** - Code formatting (BlueStyle)
 - **Aqua** - Package quality checks
 - **JET** - Type analysis
-- **pre-commit** - Git hooks
+- **mise** - Task runner
+- **prek** - Git hooks
 
 ## Prerequisites
 
 - Julia 1.11+
-- Python (for pre-commit)
+- [mise](https://mise.jdx.dev/)
+- [prek](https://github.com/j178/prek)
 
 ## Key Commands
 
 ```bash
 # Setup (after project creation)
-git init && pre-commit install  # Set up git and hooks
-julia --project=. -e 'using Pkg; Pkg.instantiate()'  # Install dependencies
+git init && prek install
 
 # Development
-julia --project=. -e 'using JuliaFormatter; format(".")'  # Format
-julia --project=. -e 'using Pkg; Pkg.test()'  # Test (includes Aqua + JET)
-pre-commit run --all-files  # Run pre-commit hooks
+mise run instantiate  # Install dependencies
+mise run test         # Run tests (includes Aqua + JET)
+mise run format       # Format code
+mise run check        # Run all checks
+mise tasks            # Show all tasks
 ```

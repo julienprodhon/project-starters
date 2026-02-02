@@ -1,31 +1,32 @@
 # Zig Project Template
 
-Minimal Zig project with formatting and pre-commit hooks.
+Zig project with standard build system.
 
 ## What's Included
 
-- **zig build system** - Standard build configuration
-- **zigfmt** - Automatic code formatting
-- **pre-commit** - Git hooks for formatting
+- **zig build** - Build system
+- **zig fmt** - Code formatting
+- **mise** - Task runner
+- **prek** - Git hooks
 
 ## Prerequisites
 
 - Zig 0.13+
-- Python (for pre-commit)
+- [mise](https://mise.jdx.dev/)
+- [prek](https://github.com/j178/prek)
 
 ## Key Commands
 
 ```bash
 # Setup (after project creation)
-git init && pre-commit install  # Set up git and hooks
+git init && prek install
 
-# Build & Run
-zig build
-zig build run
-
-# Test
-zig build test
-
-# Format
-zig fmt .
+# Development
+mise run build   # Build
+mise run run     # Build and run
+mise run test    # Run tests
+mise run fmt     # Format code
+mise run check   # Run all checks
+mise run clean   # Clean build artifacts
+mise tasks       # Show all tasks
 ```

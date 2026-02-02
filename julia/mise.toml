@@ -1,0 +1,15 @@
+[tasks.instantiate]
+description = "Install dependencies"
+run = "julia --project=. -e 'using Pkg; Pkg.instantiate()'"
+
+[tasks.test]
+description = "Run tests"
+run = "julia --project=. -e 'using Pkg; Pkg.test()'"
+
+[tasks.format]
+description = "Format code with JuliaFormatter"
+run = "julia --project=. -e 'using JuliaFormatter; format(\".\")'"
+
+[tasks.check]
+description = "Run all checks"
+depends = ["format", "test"]

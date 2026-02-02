@@ -9,32 +9,30 @@ C++ project with CMake, Ninja, and modern tooling.
 - **clang-tidy** - Linting
 - **clangd** - Language server
 - **GoogleTest** - Testing framework
-- **pre-commit** - Git hooks
+- **mise** - Task runner
+- **prek** - Git hooks
 
 ## Prerequisites
 
 - CMake >= 3.20
 - Ninja
-- clang-format
-- clang-tidy
-- clangd
-- Python (for pre-commit)
+- clang-format, clang-tidy, clangd
+- [mise](https://mise.jdx.dev/)
+- [prek](https://github.com/j178/prek)
 
 ## Key Commands
 
 ```bash
 # Setup (after project creation)
-git init && pre-commit install  # Set up git and hooks
+git init && prek install
 
-# Build
-cmake -B build -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
-cmake --build build
-./build/myapp
-
-# Test
-ctest --test-dir build
-
-# Format & Lint
-clang-format -i src/*.cpp include/*.h
-clang-tidy src/*.cpp -- -std=c++17 -Iinclude
+# Development
+mise run build       # Configure and build
+mise run run         # Build and run
+mise run test        # Run tests
+mise run format      # Format code
+mise run lint        # Lint code
+mise run check       # Run all checks
+mise run clean       # Remove build directory
+mise tasks           # Show all tasks
 ```

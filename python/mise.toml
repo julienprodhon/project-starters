@@ -1,0 +1,23 @@
+[tasks.format]
+description = "Format code with ruff"
+run = "uv run ruff format ."
+
+[tasks.lint]
+description = "Check code with ruff"
+run = "uv run ruff check ."
+
+[tasks.lint-fix]
+description = "Fix lint issues with ruff"
+run = "uv run ruff check --fix ."
+
+[tasks.type-check]
+description = "Type check with ty"
+run = "uv run ty check"
+
+[tasks.test]
+description = "Run tests with pytest"
+run = "uv run pytest"
+
+[tasks.check]
+description = "Run all checks"
+depends = ["format", "lint", "type-check", "test"]

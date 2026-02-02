@@ -1,0 +1,35 @@
+[tasks.configure]
+description = "Configure CMake build"
+run = "cmake -B build -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+
+[tasks.build]
+description = "Build the project"
+run = "cmake --build build"
+depends = ["configure"]
+
+[tasks.run]
+description = "Run the executable"
+run = "./build/${MISE_PROJECT_ROOT##*/}"
+depends = ["build"]
+
+[tasks.test]
+description = "Run tests"
+run = "ctest --test-dir build --output-on-failure"
+depends = ["build"]
+
+[tasks.clean]
+description = "Remove build directory"
+run = "rm -rf build"
+
+[tasks.format]
+description = "Format code with clang-format"
+run = "find src include -name '*.cpp' -o -name '*.h' | xargs clang-format -i"
+
+[tasks.lint]
+description = "Lint code with clang-tidy"
+run = "find src -name '*.cpp' | xargs clang-tidy -p build"
+depends = ["configure"]
+
+[tasks.check]
+description = "Run all checks"
+depends = ["format", "lint", "test"]
